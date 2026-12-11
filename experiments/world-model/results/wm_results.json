@@ -1,0 +1,156 @@
+{
+  "data": {
+    "sequences": 600,
+    "train_pairs": 3600,
+    "val_pairs": 360,
+    "test_pairs(held-out room=street)": 600
+  },
+  "params_M": 3.49,
+  "train_history(epoch,loss,val_cos)": {
+    "predictor": [
+      [
+        1,
+        0.6804,
+        0.476
+      ],
+      [
+        20,
+        0.219,
+        0.7872
+      ],
+      [
+        40,
+        0.102,
+        0.8911
+      ],
+      [
+        60,
+        0.0772,
+        0.9122
+      ],
+      [
+        80,
+        0.0716,
+        0.9152
+      ]
+    ],
+    "warp_residual": [
+      [
+        1,
+        0.674,
+        0.4824
+      ],
+      [
+        20,
+        0.1833,
+        0.8223
+      ],
+      [
+        40,
+        0.1445,
+        0.8636
+      ],
+      [
+        60,
+        0.1275,
+        0.8759
+      ],
+      [
+        80,
+        0.1213,
+        0.8797
+      ]
+    ]
+  },
+  "val: unseen sequences, seen rooms, 1 step": {
+    "copy (no change)": {
+      "cos": 0.7232,
+      "group_agree": 0.6442
+    },
+    "warp (known head turn, no learning)": {
+      "cos": 0.8251,
+      "group_agree": 0.7687
+    },
+    "learned predictor": {
+      "cos": 0.9152,
+      "group_agree": 0.887
+    },
+    "warp + learned correction": {
+      "cos": 0.8797,
+      "group_agree": 0.8338
+    }
+  },
+  "test: unseen room (street), 1 step": {
+    "copy (no change)": {
+      "cos": 0.7217,
+      "group_agree": 0.6316
+    },
+    "warp (known head turn, no learning)": {
+      "cos": 0.8302,
+      "group_agree": 0.7441
+    },
+    "learned predictor": {
+      "cos": 0.6012,
+      "group_agree": 0.6227
+    },
+    "warp + learned correction": {
+      "cos": 0.7998,
+      "group_agree": 0.7697
+    }
+  },
+  "val: 4 steps ahead in one go (from frame 0)": {
+    "copy (no change)": {
+      "cos": 0.631,
+      "group_agree": 0.5129
+    },
+    "warp (known head turn, no learning)": {
+      "cos": 0.7642,
+      "group_agree": 0.6894
+    },
+    "learned predictor": {
+      "cos": 0.9037,
+      "group_agree": 0.8635
+    },
+    "warp + learned correction": {
+      "cos": 0.8529,
+      "group_agree": 0.7865
+    }
+  },
+  "val 1 step, small turns (<10 deg)": {
+    "copy (no change)": {
+      "cos": 0.7444,
+      "group_agree": 0.6687
+    },
+    "warp (known head turn, no learning)": {
+      "cos": 0.8338,
+      "group_agree": 0.7695
+    },
+    "learned predictor": {
+      "cos": 0.9161,
+      "group_agree": 0.8846
+    },
+    "warp + learned correction": {
+      "cos": 0.8836,
+      "group_agree": 0.8365
+    }
+  },
+  "val 1 step, big turns (>=10 deg)": {
+    "copy (no change)": {
+      "cos": 0.6322,
+      "group_agree": 0.5157
+    },
+    "warp (known head turn, no learning)": {
+      "cos": 0.7877,
+      "group_agree": 0.7235
+    },
+    "learned predictor": {
+      "cos": 0.9113,
+      "group_agree": 0.8813
+    },
+    "warp + learned correction": {
+      "cos": 0.8632,
+      "group_agree": 0.8052
+    }
+  },
+  "predictor_forward_ms_median": 0.77
+}

@@ -1,0 +1,41 @@
+{
+  "models": {
+    "dino_v1_vits16": {
+      "params_M": 21.7,
+      "silhouette": {
+        "image1": 0.318,
+        "image2": 0.237
+      },
+      "encode_plus_kmeans_ms_median": 12.7
+    },
+    "dinov2_vits14": {
+      "params_M": 22.1,
+      "silhouette": {
+        "image1": 0.316,
+        "image2": 0.345
+      },
+      "encode_plus_kmeans_ms_median": 15.4
+    },
+    "ijepa_vith14": {
+      "params_M": 630.8,
+      "silhouette": {
+        "image1": 0.195,
+        "image2": 0.209
+      },
+      "encode_plus_kmeans_ms_median": 67.8,
+      "note": "no CLS token, so SeeSaw's CLS-attention brightness does not exist for it"
+    }
+  },
+  "images": {
+    "image1": {
+      "dino_v1_vits16 vs dinov2_vits14": 0.565,
+      "dino_v1_vits16 vs ijepa_vith14": 0.374,
+      "dinov2_vits14 vs ijepa_vith14": 0.379
+    },
+    "image2": {
+      "dino_v1_vits16 vs dinov2_vits14": 0.67,
+      "dino_v1_vits16 vs ijepa_vith14": 0.423,
+      "dinov2_vits14 vs ijepa_vith14": 0.441
+    }
+  }
+}
