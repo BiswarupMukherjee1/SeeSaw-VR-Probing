@@ -1,6 +1,6 @@
 # Upload format on the Quest: PNG or JPEG (11 Dec 2026)
 
-Quest 3S over the USB cable (`adb reverse`), sidecar on jessica (RTX 4000 Ada, both models with FeatUp) through an ssh tunnel from the Mac. Build of branch `emre/quest-review-fixes`. Numbers come from the app's own log (`tools/quest.sh pull-logs`, one `seesaw probe=` line per probe), medians.
+Quest 3S over the USB cable (`adb reverse`), sidecar on jessica (RTX 4000 Ada, both models with FeatUp) through an ssh tunnel from the Mac. Build of branch `quest-review-fixes`. Numbers come from the app's own log (`tools/quest.sh pull-logs`, one `seesaw probe=` line per probe), medians.
 
 ## Timings, real world, model A only
 

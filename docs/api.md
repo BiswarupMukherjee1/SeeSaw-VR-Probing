@@ -1,6 +1,6 @@
 # `/probe` API — v1
 
-**Status: v1, frozen for the release (11 Dec 2026).** This is what the sidecar (`sidecar/contract.py`) and the Godot client (`godot/scripts/network/probe_client.gd`) ship. The open points of the 25 Nov draft are settled at the end. Any change from now on is a new schema version, agreed by Gloria (client) and Emre (owner of `sidecar/`).
+**Status: v1, frozen for the release (11 Dec 2026).** This is what the sidecar (`sidecar/contract.py`) and the Godot client (`godot/scripts/network/probe_client.gd`) ship. The open points of the 25 Nov draft are settled at the end. Any change from now on is a new schema version, agreed by the client and sidecar owners.
 
 The Godot client sends one captured view per request. The sidecar answers with, per requested model, an 8-group label map and the attention of each group.
 

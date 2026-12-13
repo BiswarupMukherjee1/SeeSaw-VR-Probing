@@ -98,4 +98,4 @@
 
 - [ ] Gemini whole-branch review (read-only; inputs copied to the scratchpad), re-grade, one fix pass with tests.
 - [ ] Commit spec and plan (`docs: add FeatUp model A design and plan`).
-- [ ] Report to Emre: rulings, deferred minors, jessica timings (encode / cluster / featup / assign). Push and PR only on Emre's OK.
+- [ ] Report to the sidecar owner: rulings, deferred minors, jessica timings (encode / cluster / featup / assign). Push and PR only on the sidecar owner's OK.

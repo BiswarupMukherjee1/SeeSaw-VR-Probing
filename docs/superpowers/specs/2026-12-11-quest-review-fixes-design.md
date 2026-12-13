@@ -177,7 +177,7 @@ The review's "card rolls with the head" (finding 10, improvement 9) was wrong: t
 
 - Godot 4.7.2, Compatibility renderer, Quest 3/3S, OpenXR; desktop keeps working (keyboard equivalents: H help, a key for timings, existing keys otherwise).
 - Every new visual on render layer 2 (the capture camera's cull mask is 1).
-- Files owned by teammates are touched: `info_card.gd`, `ui_preview.gd`, `comparison_lens.gd`, `launcher.gd`, `menu_button.gd`, `latency_hud.gd` (Yernur), `seesaw_overlay.gdshader`, `overlay_controller.gd` (Biswarup). The PR should name them as reviewers.
+- Files owned by teammates are touched: `info_card.gd`, `ui_preview.gd`, `comparison_lens.gd`, `launcher.gd`, `menu_button.gd`, `latency_hud.gd` (the UI owner), `seesaw_overlay.gdshader`, `overlay_controller.gd` (Biswarup). The PR should name them as reviewers.
 - Existing headless tests (`godot/scripts/**/test_*.gd`) and `sidecar/tests` must pass, updated where behaviour changes on purpose.
 
 ## Verification

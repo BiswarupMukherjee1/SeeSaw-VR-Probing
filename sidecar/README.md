@@ -2,7 +2,7 @@
 
 Python server that runs the vision models for See/Saw. The Godot client posts a 224 × 224 capture to `POST /probe` and gets back an 8-group label map and per-group attention for each requested model. The contract is in [docs/api.md](../docs/api.md).
 
-Owner: Emre. Status: contract draft, mock mode, model A (DINO v1 ViT-S/16) and model B (DINOv2 ViT-S/14) with FeatUp JBU pixel labels (E2; nearest labels where FeatUp is not installed), paired inference and the model B comparison script (E4), and temporal color matching against the client's last applied probe (E3).
+Owner: sidecar. Status: contract draft, mock mode, model A (DINO v1 ViT-S/16) and model B (DINOv2 ViT-S/14) with FeatUp JBU pixel labels (E2; nearest labels where FeatUp is not installed), paired inference and the model B comparison script (E4), and temporal color matching against the client's last applied probe (E3).
 
 ## Models
 
@@ -29,7 +29,7 @@ pip install -r requirements.txt     # mock mode and tests only (Godot developers
 ```
 
 ```bash
-pip install -r requirements-ml.txt  # real model too (lab PC, Emre)
+pip install -r requirements-ml.txt  # real model too (lab PC)
 ```
 
 `requirements-ml.txt` includes Mark Hamilton's CLIP fork (the one FeatUp uses), whose `setup.py` needs `pkg_resources`. Install it with build isolation off:

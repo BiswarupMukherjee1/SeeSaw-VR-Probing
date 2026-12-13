@@ -1,6 +1,6 @@
 class_name SeeSawMenuButton
 extends RefCounted
-## Desktop navigation (owner: Yernur): clickable buttons at the top right of the window, "< Menu" back to the
+## Desktop navigation (owner: UI): clickable buttons at the top right of the window, "< Menu" back to the
 ## start menu (Virtual room / Real world), "< Rooms" to the room picker. In the headset the same ways back are
 ## tabs on the info card (SeeSawInfoCard.set_tabs), picked by pointing with the right controller.
 

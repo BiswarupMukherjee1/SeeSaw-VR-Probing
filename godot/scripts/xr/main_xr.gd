@@ -1,5 +1,5 @@
 extends Node3D
-## Gloria's standalone G1 harness. WorldSlot is reserved for owner-supplied scenes.
+## The XR owner's standalone G1 harness. WorldSlot is reserved for owner-supplied scenes.
 
 signal aim_updated(hit: Dictionary)
 signal capture_completed(snapshot: CaptureSnapshot)

@@ -1,6 +1,6 @@
 # Y1/Y2: latency HUD, comparison lens and UI preview
 
-Owner: Yernur. Binding plan: [v2, 25 November 2026](plan/SeeSaw_Implementation_Plan_v2.pdf), pages 4–5, 8–10. Acceptance IDs: A9 (HUD) and the controls part of A8 (lens).
+Owner: UI. Binding plan: [v2, 25 November 2026](plan/SeeSaw_Implementation_Plan_v2.pdf), pages 4–5, 8–10. Acceptance IDs: A9 (HUD) and the controls part of A8 (lens).
 
 Desktop-tested against the mock and the real DINOv2 sidecar. It is **not** lab-PC or headset acceptance: see [Evidence](#evidence).
 
@@ -19,7 +19,7 @@ The project runs on the PC and streams to the headset, so the editor's Play butt
 
 1. A **Windows** PC with the **Meta Horizon Link** app (Link is Windows-only). Connect the Quest by USB-C (Link) or Wi-Fi (Air Link) and enter Link from the headset.
 2. In the Link app: Settings → General → set Meta Horizon Link as the **active OpenXR runtime**.
-3. In Godot: **Debug → Customize Run Instances…**, put `--xr-mode on` in the main run arguments. This is stored in your local editor data, not in `project.godot` (Gloria's file), so it changes nothing for the team.
+3. In Godot: **Debug → Customize Run Instances…**, put `--xr-mode on` in the main run arguments. This is stored in your local editor data, not in `project.godot` (the XR owner's file), so it changes nothing for the team.
 4. Start the sidecar, open `scenes/UIPreview.tscn`, press **F6**, put the headset on.
 
 Headset controls: the right trigger captures (MainXR); the right thumbstick walks forward, back, left and right in the direction you look (MainXR, 1.5 m/s), stopping at walls and furniture and sliding along them; the left controller holds the lens: trigger on/off, **X** pin/unpick, **Y** disagreement mode, thumbstick up/down further/nearer, left/right smaller/bigger, thumbstick click help; the right grip steps the number of groups (auto, 2..8). The same controls and the same info card as the real world ([camera-probe.md](camera-probe.md)): the card sits below your line of sight, with the latency HUD to its right while help is on.
@@ -100,7 +100,7 @@ python tools/test_ui_loop.py --godot <godot executable> [--shots DIR]
 
 ## Evidence
 
-2 Dec 2026, Yernur: Linux, NVIDIA RTX 3060, Godot `4.7.2.stable.official.ed1daf0bf`, Compatibility renderer, desktop only. Real backend: `server.py` (nearest upsampling, no FeatUp on this machine), DINOv2 ViT-S/14 on CUDA, torch 2.14.0+cu130. `test_latency_hud.gd`, `test_comparison_lens.gd`, `test_ui_loop.py` (mock) and `test_ui_preview.gd` (real backend): all PASS.
+2 Dec 2026, the UI owner: Linux, NVIDIA RTX 3060, Godot `4.7.2.stable.official.ed1daf0bf`, Compatibility renderer, desktop only. Real backend: `server.py` (nearest upsampling, no FeatUp on this machine), DINOv2 ViT-S/14 on CUDA, torch 2.14.0+cu130. `test_latency_hud.gd`, `test_comparison_lens.gd`, `test_ui_loop.py` (mock) and `test_ui_preview.gd` (real backend): all PASS.
 
 | Image | Shows |
 | --- | --- |
@@ -112,7 +112,7 @@ python tools/test_ui_loop.py --godot <godot executable> [--shots DIR]
 | [preview_mock_lens.png](evidence/y2/preview_mock_lens.png) | `UIPreview`, mock: lens on, model B (mirrored stand-in) inside the rim, A outside, labels, both models on the HUD |
 | [preview_real_a.png](evidence/y2/preview_real_a.png) | `UIPreview`, real backend: DINOv2 groups of the captured view painted on the room; first (cold) probe: client total 1856.6 ms, of which cluster 1826.2 ms |
 
-Disagreement mode, 6 Dec 2026, Emre: macOS (Apple M5), Godot `4.7.2.stable.official.ed1daf0bf`, Compatibility renderer, desktop only. Real backend on jessica (RTX 4000 Ada, both models with FeatUp JBU on CUDA) through an SSH tunnel. `test_ui_preview.gd` against it: PASS, A/B agreement on the test-room capture 80.1 %. `test_comparison_lens.gd`, `test_lens.gd`, `test_ui_loop.py` and `test_overlay_loop.py` (mock): PASS.
+Disagreement mode, 6 Dec 2026, the sidecar owner: macOS (Apple M5), Godot `4.7.2.stable.official.ed1daf0bf`, Compatibility renderer, desktop only. Real backend on jessica (RTX 4000 Ada, both models with FeatUp JBU on CUDA) through an SSH tunnel. `test_ui_preview.gd` against it: PASS, A/B agreement on the test-room capture 80.1 %. `test_comparison_lens.gd`, `test_lens.gd`, `test_ui_loop.py` and `test_overlay_loop.py` (mock): PASS.
 
 | Image | Shows |
 | --- | --- |

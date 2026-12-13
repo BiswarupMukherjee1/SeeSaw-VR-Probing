@@ -1,6 +1,6 @@
 class_name SeeSawLauncher
 extends Node3D
-## Start menu (owner: Yernur): choose the virtual room or the real world; the virtual room then opens a second
+## Start menu (owner: UI): choose the virtual room or the real world; the virtual room then opens a second
 ## page to pick one of the DemoWorld rooms, each shown with a preview picture. It is the first scene of the SeeSaw
 ## Quest app and works on the desktop and over Link too. Every mode comes back here: `SeeSawLauncher.open(tree)`
 ## opens the first page, `SeeSawLauncher.open(tree, "rooms")` the room picker.

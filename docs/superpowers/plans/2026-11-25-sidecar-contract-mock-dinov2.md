@@ -189,8 +189,8 @@ Input: uint8 → float in [0,1] → ImageNet mean `(0.485, 0.456, 0.406)` / std 
 - Create: `docs/api.md`, `sidecar/README.md`
 - Add: the spec and this plan (already written)
 
-- [ ] **Step 1: `docs/api.md`** — the contract section of the spec, written for Gloria: request, response, errors, `/health`, mock scenarios and `--delay-ms`, conventions (origin, nearest sampling, no color conversion), and the six open points for 27 Nov. State "Draft — freeze as v1 on 27 Nov".
+- [ ] **Step 1: `docs/api.md`** — the contract section of the spec, written for the XR owner: request, response, errors, `/health`, mock scenarios and `--delay-ms`, conventions (origin, nearest sampling, no color conversion), and the six open points for 27 Nov. State "Draft — freeze as v1 on 27 Nov".
 - [ ] **Step 2: `sidecar/README.md`** — setup (Python 3.11 venv, light vs ML requirements, Windows activate command), run mock, run real, run tests, where weights are cached, the `TODO(E2)` FeatUp note.
 - [ ] **Step 3: verify** clean install in a fresh venv with only `requirements.txt` + pytest → `pytest -q` passes with ML tests skipped (what CI does).
 - [ ] **Step 4: commit** `docs: add /probe v1 draft, sidecar README, design and plan`.
-- [ ] **Step 5: push** `git push -u origin emre/E1-sidecar-baseline`; open a PR into `develop` with the template filled: "Part of #<E1>", scenes changed: none, tested on Mac M5 (MPS + CPU, mock), measured timings, acceptance: A3 (partial), reviewer request to Gloria for the contract. Wait for CI green.
+- [ ] **Step 5: push** `git push -u origin E1-sidecar-baseline`; open a PR into `develop` with the template filled: "Part of #<E1>", scenes changed: none, tested on Mac M5 (MPS + CPU, mock), measured timings, acceptance: A3 (partial), reviewer request to the XR owner for the contract. Wait for CI green.

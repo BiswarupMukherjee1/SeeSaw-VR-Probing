@@ -1,13 +1,13 @@
 # Sidecar day 1: `/probe` contract draft, mock server, DINOv2 baseline
 
-Date: 25 Nov 2026 · Owner: Emre · Issue: E1 (Backend, API baseline and mock), first PR of two
-Branch: `emre/E1-sidecar-baseline` → PR into `develop`
+Date: 25 Nov 2026 · Owner: sidecar · Issue: E1 (Backend, API baseline and mock), first PR of two
+Branch: `E1-sidecar-baseline` → PR into `develop`
 
 ## Intent
 
-Gloria, Biswarup and Yernur build the Godot side against the sidecar. They should not wait for a GPU, the lab PC or a working model. Today's PR gives them a written `/probe` v1 draft and a mock server that answers it, and starts the real path: frozen DINOv2 ViT-S/14 producing eight groups and attention on a saved image, runnable on the Mac.
+The XR owner, Biswarup and the UI owner build the Godot side against the sidecar. They should not wait for a GPU, the lab PC or a working model. Today's PR gives them a written `/probe` v1 draft and a mock server that answers it, and starts the real path: frozen DINOv2 ViT-S/14 producing eight groups and attention on a saved image, runnable on the Mac.
 
-The contract is a **draft**: Gloria reviews it in this PR and Emre and Gloria freeze it as v1 on 27 Nov (plan p.6). E1 closes on 27 Nov, so this PR says "Part of #<E1 issue number>", not "Closes".
+The contract is a **draft**: the XR owner reviews it in this PR and the sidecar owner and the XR owner freeze it as v1 on 27 Nov (plan p.6). E1 closes on 27 Nov, so this PR says "Part of #<E1 issue number>", not "Closes".
 
 ## Goals
 
@@ -24,7 +24,7 @@ The contract is a **draft**: Gloria reviews it in this PR and Emre and Gloria fr
 - Temporal matching (E3, 3 Dec). The history store exists, matching does not.
 - Model B (E4). Real mode serves only `dinov2_vits14`.
 - Lab PC setup (E0, 26 Nov). Nothing here assumes CUDA.
-- Any file under `godot/` (owned by Gloria and others).
+- Any file under `godot/` (owned by the XR owner and others).
 
 ## Anti-goals
 
@@ -49,12 +49,12 @@ The contract is a **draft**: Gloria reviews it in this PR and Emre and Gloria fr
 
 **Decision:** A now. **At E2, switch the loader to FeatUp's hub and take the backbone from it; the attention hook stays.** Verify then that FeatUp's `dinov2` really wraps `facebookresearch/dinov2` `dinov2_vits14`. This is recorded here, as a `TODO(E2)` on the loader, and as a follow-up in the E1 issue.
 
-## Decisions taken with Emre
+## Decisions taken with the sidecar owner
 
 | Topic | Decision |
 | --- | --- |
 | Scope | Contract draft + fixtures + mock + real DINOv2 baseline in one PR |
-| Contract | Emre drafts, Gloria reviews in the PR, freeze 27 Nov |
+| Contract | the sidecar owner drafts, the XR owner reviews in the PR, freeze 27 Nov |
 | Issue | Create E1 on GitHub (Task template) |
 | Framework | FastAPI + uvicorn |
 | Dependencies | `requirements.txt` light (server, mock, tests); `requirements-ml.txt` adds torch, torchvision, scikit-learn |
@@ -123,7 +123,7 @@ The contract is a **draft**: Gloria reviews it in this PR and Emre and Gloria fr
 
 `probe_id` is null when the metadata could not be parsed. No partial results.
 
-**`GET /health`** (Emre's addition, for connection checks): `{"status": "ok", "mode": "mock", "models": ["dinov2_vits14", "mock_model_b"], "device": "mps"}`.
+**`GET /health`** (the sidecar owner's addition, for connection checks): `{"status": "ok", "mode": "mock", "models": ["dinov2_vits14", "mock_model_b"], "device": "mps"}`.
 
 ### Open points for the 27 Nov freeze (listed in `docs/api.md`)
 
@@ -139,7 +139,7 @@ The contract is a **draft**: Gloria reviews it in this PR and Emre and Gloria fr
 - `python server.py --mock [--scenario NAME] [--delay-ms N] [--host 127.0.0.1] [--port 8765]`
 - Validates the request exactly like real mode (bad input → 400), then answers from fixtures.
 - Echoes the request's `probe_id` and returns one result per requested model: `dinov2_vits14` and `mock_model_b` exist; any other model → 503.
-- Keeps a small history like real mode: in `valid`, `matched_to` echoes `match_against[model]` if the mock served that probe_id in this session, else null (so Gloria's bookkeeping can be tested against realistic behavior).
+- Keeps a small history like real mode: in `valid`, `matched_to` echoes `match_against[model]` if the mock served that probe_id in this session, else null (so the XR owner's bookkeeping can be tested against realistic behavior).
 - Scenario from `X-Mock-Scenario` header, else `--scenario`, else `valid`:
 
 | Scenario | Response |
@@ -151,7 +151,7 @@ The contract is a **draft**: Gloria reviews it in this PR and Emre and Gloria fr
 | `failure` | 500 `processing_error` |
 | `unavailable` | 503 `model_unavailable` |
 
-- `--delay-ms` (Emre's call): sleeps before answering so Gloria can test busy state, late results and timeouts (A10, A11) without a slow model.
+- `--delay-ms` (the sidecar owner's call): sleeps before answering so the XR owner can test busy state, late results and timeouts (A10, A11) without a slow model.
 
 ## Fixtures
 

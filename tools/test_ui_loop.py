@@ -1,4 +1,4 @@
-"""Run a Yernur-owned scene test against the mock sidecar.
+"""Run a UI-owned scene test against the mock sidecar.
 
 --test preview (default): scenes/UIPreview.tscn (capture, ProbeClient, overlay, HUD, lens).
 --test camera: scenes/CameraProbe.tscn (camera feed or test image, ProbeClient, groups panel, HUD).

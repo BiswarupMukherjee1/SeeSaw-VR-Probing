@@ -1,12 +1,12 @@
 # Y3: MR decision gate
 
-Owner: Yernur. Binding plan: [v2, 25 November 2026](plan/SeeSaw_Implementation_Plan_v2.pdf), page 8 (MR decision gate), page 12 (Quest camera feed), page 13 (risk "MR access").
+Owner: UI. Binding plan: [v2, 25 November 2026](plan/SeeSaw_Implementation_Plan_v2.pdf), page 8 (MR decision gate), page 12 (Quest camera feed), page 13 (risk "MR access").
 
-**Verdict (recorded 2 Dec 2026, one day after the 1 Dec gate): FAIL under Link. MR is out of the mandatory release path, `MRMode.tscn` is not built, and Yernur moves to backup for Gloria.** The camera feed alone (CAM stage 1) is built as a native app: see [camera-probe.md](camera-probe.md).
+**Verdict (recorded 2 Dec 2026, one day after the 1 Dec gate): FAIL under Link. MR is out of the mandatory release path, `MRMode.tscn` is not built, and the UI owner moves to backup for the XR owner.** The camera feed alone (CAM stage 1) is built as a native app: see [camera-probe.md](camera-probe.md).
 
 ## The gate
 
-The plan's gate: demonstrate access to a **real camera image**, **its associated pose** and **room geometry**. If any element is missing, MR stays out of the release, the limitation is recorded, and Yernur becomes Gloria's backup. A passthrough background alone is not a working real-room probe.
+The plan's gate: demonstrate access to a **real camera image**, **its associated pose** and **room geometry**. If any element is missing, MR stays out of the release, the limitation is recorded, and the UI owner becomes the XR owner's backup. A passthrough background alone is not a working real-room probe.
 
 ## Deployment it was judged against
 
@@ -18,7 +18,7 @@ The team runs the app on a PC and streams it to the headset over **Meta Horizon 
 | --- | --- | --- |
 | Camera image | **No** | Meta's Passthrough Camera API is an on-device feature built on Android's Camera2 API in Horizon OS, for apps running on the headset. A Meta developer is reported (community forum, citing the Unity samples issue tracker) to have confirmed it is not supported over Link. *Passthrough over Link* (a developer toggle in the Link app) only composites the passthrough view behind the app. It does not hand the app the camera pixels. |
 | Associated pose | Partly | Head and controller poses come through OpenXR over Link. The camera's own intrinsics and its offset from the head come with the Passthrough Camera API, so without it there is no calibrated camera pose to pair with an image. |
-| Room geometry | Possibly, untested | The Link app has a *Spatial Data over Meta Horizon Link* developer toggle for scene data. Using it from Godot needs Meta's scene/anchor OpenXR extensions through the `godot_openxr_vendors` plugin, which the project does not include (plugins and `project.godot` are Gloria's). |
+| Room geometry | Possibly, untested | The Link app has a *Spatial Data over Meta Horizon Link* developer toggle for scene data. Using it from Godot needs Meta's scene/anchor OpenXR extensions through the `godot_openxr_vendors` plugin, which the project does not include (plugins and `project.godot` are the XR owner's). |
 
 The camera image is the go/no-go item (plan p.12: "Check this first"). It is not available over Link, so the gate fails whatever the other two elements give. As the plan expected ("expected to fail under Link"), this was decided from the deployment mode and Meta's documentation, before any MR code was written.
 
@@ -27,7 +27,7 @@ The camera image is the go/no-go item (plan p.12: "Check this first"). It is not
 - **Release:** MR is omitted from the demonstrated feature list and from the release (plan p.13). The defense presents MR as future work.
 - **`MRMode.tscn`:** not created. The plan says to omit a nonworking MR mode, and an empty scene would suggest a feature that does not exist.
 - **Y5 (camera feed):** made required on 2 Dec and built as a separate native Quest app, deployed with the editor's one-click Remote Deploy: [camera-probe.md](camera-probe.md). It is CAM stage 1 (2D panels); it does not change this verdict, because painting the real room still needs calibration, poses and the room mesh.
-- **Yernur's backup work for Gloria** (plan p.4), through review and isolated scripts, never her scenes: async client lifecycle tests, the README reproduction run from a clean checkout (A12), and release packaging support. The Y1 HUD and Y2 lens wiring notes in [ui.md](ui.md) are ready for her `MainXR` assembly.
+- **The UI owner's backup work for the XR owner** (plan p.4), through review and isolated scripts, never her scenes: async client lifecycle tests, the README reproduction run from a clean checkout (A12), and release packaging support. The Y1 HUD and Y2 lens wiring notes in [ui.md](ui.md) are ready for her `MainXR` assembly.
 
 ## Confirming on hardware
 

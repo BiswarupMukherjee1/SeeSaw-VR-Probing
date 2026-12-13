@@ -1,5 +1,5 @@
 extends SceneTree
-## Renders the room picker's preview pictures (owner: Yernur): one 640x360 view per DemoWorld scenario, from its
+## Renders the room picker's preview pictures (owner: UI): one 640x360 view per DemoWorld scenario, from its
 ## start position, saved to godot/assets/previews/<scenario>.png. Rerun after a scene changes. Needs the props
 ## (python tools/fetch_props.py) and a window (not --headless):
 ##   godot --path godot --script res://scripts/ui/render_room_previews.gd

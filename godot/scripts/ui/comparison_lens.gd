@@ -1,6 +1,6 @@
 class_name SeeSawComparisonLens
 extends Node3D
-## Y2 comparison lens controls (owner: Yernur). A disc held in front of a holder (the left controller in
+## Y2 comparison lens controls (owner: UI). A disc held in front of a holder (the left controller in
 ## the headset, the camera on the desktop): model B is shown inside it, model A outside. Biswarup's overlay
 ## does the drawing; this scene owns the controls, the rim, the A/B labels and the interface values
 ## (plan p.4): lens centre (world), plane normal, radius, enabled flag, model A/B IDs.

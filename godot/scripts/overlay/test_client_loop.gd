@@ -1,6 +1,6 @@
 extends SceneTree
 ## B1/B2 end-to-end test against the MOCK sidecar: capture with real depth (rig + DemoWorld) ->
-## Gloria's real ProbeClient over HTTP -> SeeSawOverlay. Run through tools/test_overlay_loop.py, which
+## The XR owner's real ProbeClient over HTTP -> SeeSawOverlay. Run through tools/test_overlay_loop.py, which
 ## starts the mock server and sets SEESAW_ENDPOINT. Needs a rendering driver (not --headless).
 ## Mock output only proves the plumbing; it is never evidence of real model behaviour (A3).
 

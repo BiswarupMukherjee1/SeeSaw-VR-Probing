@@ -1,8 +1,8 @@
 # Sidecar repeatability run on jessica, 3 Dec 2026
 
-- **Commit:** `cacb2c3` (branch `emre/E3-matching`), synced to `~/SeeSaw/sidecar`
+- **Commit:** `cacb2c3` (branch `E3-matching`), synced to `~/SeeSaw/sidecar`
 - **Machine:** CREMI `jessica`, NVIDIA RTX 4000 Ada, torch 2.15.0+cu134, FeatUp @ `6b5a6c0` with its CUDA kernel
-- **Tester:** Emre
+- **Tester:** the sidecar owner
 - **Command:** `python server.py --port 8765`, then `python -m tools.bench_probe --runs 10 --json jessica-bench-2026-12-03.json` ([raw records](jessica-bench-2026-12-03.json))
 - **Tests:** `pytest -q`: 165 passed, none skipped (FeatUp, CUDA and real-model tests included)
 

@@ -1,6 +1,6 @@
 class_name SeeSawLatencyHUD
 extends Node3D
-## Y1 latency HUD (owner: Yernur). A world-space panel, so it shows in both eyes in the headset
+## Y1 latency HUD (owner: UI). A world-space panel, so it shows in both eyes in the headset
 ## (a CanvasLayer is not drawn into the XR view) as well as on the desktop.
 ##
 ## Wiring (whoever assembles the scene):
