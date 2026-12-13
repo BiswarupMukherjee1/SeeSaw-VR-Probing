@@ -1,6 +1,6 @@
 class_name SeeSawCameraProbe
 extends Node3D
-## Y5 / CAM stage 1, "Real world" mode (owner: Yernur). Probes what the Quest 3/3S passthrough camera sees and
+## Y5 / CAM stage 1, "Real world" mode (owner: UI). Probes what the Quest 3/3S passthrough camera sees and
 ## paints the model's groups back over the real room (plan p.12, CAM row p.11).
 ##
 ## A transparent WINDOW follows the head. It is placed and sized from the passthrough camera's own calibration

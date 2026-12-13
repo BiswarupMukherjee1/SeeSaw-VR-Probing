@@ -1,8 +1,8 @@
 # G2 asynchronous probe client and desktop integration
 
-Owner: Gloria. Plan v2 (25 Nov), pages 5–6, 8, 10–11. Target: 1 Dec real single-model loop; A10/A11 remain pending integrated headset/lab-PC evidence.
+Owner: XR. Plan v2 (25 Nov), pages 5–6, 8, 10–11. Target: 1 Dec real single-model loop; A10/A11 remain pending integrated headset/lab-PC evidence.
 
-The initial increment added isolated network scripts and lifecycle tests after E1 and the Godot CI pin. The second increment integrates G1 captures with the asynchronous client through capture_bridge.gd and main_xr.gd. G2 now includes the commits from G1 PR #11. No Biswarup-owned, Yernur-owned or sidecar implementation files were edited. The isolated test runner remains available.
+The initial increment added isolated network scripts and lifecycle tests after E1 and the Godot CI pin. The second increment integrates G1 captures with the asynchronous client through capture_bridge.gd and main_xr.gd. G2 now includes the commits from G1 PR #11. No Biswarup-owned, UI-owned or sidecar implementation files were edited. The isolated test runner remains available.
 
 ## Consumer interface
 
@@ -12,7 +12,7 @@ Instantiate `godot/scripts/network/probe_client.gd` as a Node. Configure `endpoi
 - `result_ready(probe_id, response, capture_context)`: emits a fully validated response, including decoded L8 `labels` images and measured `client_total_ms` (submit through validation; excludes application/render time). Keep `mode`, `upsampler`, model IDs and server timings visible in downstream UI. Nearest upsampling never satisfies A4.
 - `acknowledge(probe_id, applied)`: call after the consumer applies all requested model results, or pass false to discard. Only a true acknowledgment advances matching history for the included models. Requests remain blocked until this decision. Do not acknowledge texture receipt as application.
 - `reset_session()`: call on scene changes, backend changes or switching mock/real mode. Cancels transport and invalidates pending callbacks/acknowledgments, starts a new session and clears per-model matching history. The consumer must clear its old overlay too.
-- `state_changed(state, detail)`: `idle`, `requesting`, `awaiting_apply`. Yernur can use this for Busy/error text. Failures return to idle with a reason, preserve matching history and leave the consumer's last valid overlay alone. Retry is explicit: submit again with a fresh transport ID; there is no automatic retry storm.
+- `state_changed(state, detail)`: `idle`, `requesting`, `awaiting_apply`. The UI owner can use this for Busy/error text. Failures return to idle with a reason, preserve matching history and leave the consumer's last valid overlay alone. Retry is explicit: submit again with a fresh transport ID; there is no automatic retry storm.
 
 G1's capture ID and the transport probe ID are separate: include the capture ID in `capture_context`, along with saved camera transform, view/projection, depth Image and capture timestamp. Values and Resources are deep-copied at submission. Bind replies to this saved context, never the live headset. This separation gives every retry a unique server identity while preserving the original capture identity.
 
@@ -34,14 +34,14 @@ The runner starts two loopback-only mock servers, runs headless Godot in a tempo
 
 ## API freeze and outstanding gates
 
-`docs/api.md` remains a draft. This increment uses its current multipart image + metadata form field, port 8765, top-left grayscale labels and per-model max-normalized attention. It does not unilaterally declare the 27 Nov freeze complete. Emre/Gloria must confirm the open contract decisions; Biswarup must verify texture/projection conventions; timeout needs cold/warm lab measurements. Model B is still the 1 Dec team decision.
+`docs/api.md` remains a draft. This increment uses its current multipart image + metadata form field, port 8765, top-left grayscale labels and per-model max-normalized attention. It does not unilaterally declare the 27 Nov freeze complete. The sidecar and XR owners must confirm the open contract decisions; Biswarup must verify texture/projection conventions; timeout needs cold/warm lab measurements. Model B is still the 1 Dec team decision.
 
 Before G2 completion: connect the implemented capture bridge to B1's depth-aware application; connect Y1 status and end-to-end timing through actual display; test a real backend on the lab PC; measure headset responsiveness during slow inference; record A10/A11 with commit, machine, tester and evidence.
 ## Integrated desktop evidence - 30 Nov 2026
 
 ### Environment
 
-- Tester: Gloria.
+- Tester: the XR owner.
 - Machine: Windows 11 laptop, Intel Arc integrated graphics.
 - Godot: 4.7.2.stable.official.ed1daf0bf.
 - Renderer: OpenGL Compatibility.

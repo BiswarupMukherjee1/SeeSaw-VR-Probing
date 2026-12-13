@@ -19,7 +19,7 @@
 - Start menu and room picker: refined dark cards, one accent: dark purple, used for hover/focus outline only.
 - Existing tests keep passing, updated only where the spec changes behaviour on purpose.
 - Match the existing code style (tabs, `##` doc comments at the top of each script, typed GDScript, `class_name` for shared nodes).
-- Teammates' files are touched (Yernur: `info_card.gd`, `ui_preview.gd`, `comparison_lens.gd`, `launcher.gd`, `menu_button.gd`, `latency_hud.gd`; Biswarup: `seesaw_overlay.gdshader`, `overlay_controller.gd`). Keep their public functions; add, do not rename.
+- Teammates' files are touched (the UI owner: `info_card.gd`, `ui_preview.gd`, `comparison_lens.gd`, `launcher.gd`, `menu_button.gd`, `latency_hud.gd`; Biswarup: `seesaw_overlay.gdshader`, `overlay_controller.gd`). Keep their public functions; add, do not rename.
 - No commits without the user's go-ahead (user rule). The "Commit" steps below mean: stage the task's files and record the message; commit when the user has approved committing for this branch.
 
 **Commands used below**
@@ -47,7 +47,7 @@ Baseline on 11 Dec: the three headless UI tests pass; the rendered ones and `tes
 
 ### Task 0: Branch
 
-- [ ] **Step 1:** `git switch -c emre/quest-review-fixes origin/main` from the repo root (the untracked spec, plan and report come along). Expected: `git status -sb` shows the new branch, no tracked changes.
+- [ ] **Step 1:** `git switch -c quest-review-fixes origin/main` from the repo root (the untracked spec, plan and report come along). Expected: `git status -sb` shows the new branch, no tracked changes.
 
 ---
 
@@ -413,4 +413,4 @@ def test_warm_up_runs_auto_path(fake_backend):
 - [ ] **Step 3:** Desktop run of both modes; screenshots of help panel and card with tabs.
 - [ ] **Step 4:** Headset run with jessica (sidecar rsynced first, restarted so the new warm-up runs): visit the 4 rooms and the real world; check no backend error on entry, lens off on entry in both modes, help/hint/tabs work; probe one still view 5× with `png` and 5× with `jpeg` (switch with `tools/quest.sh backend usb <fallback> jpeg`), pull logs, compare `client_ms` medians and the agreement on the still view.
 - [ ] **Step 5:** Set the default `upload_format` per spec J's rule (faster one, unless JPEG changes the groups noticeably); record the numbers in the PR description. Keep-alive only if `client_ms − server_ms − encode_ms` shows > 10 ms of connection setup (then it is a follow-up, not this branch).
-- [ ] **Step 6: Commit** `docs: controls, tests and report correction`; ask the user before pushing or opening the PR (reviewers: Yernur, Biswarup).
+- [ ] **Step 6: Commit** `docs: controls, tests and report correction`; ask the user before pushing or opening the PR (reviewers: the UI owner, Biswarup).

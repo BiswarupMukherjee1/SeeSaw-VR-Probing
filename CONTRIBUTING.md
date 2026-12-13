@@ -23,14 +23,14 @@ Keep pull requests small and merge them daily where possible. Use **squash merge
 
 ## Scene ownership
 
-Only the named owner edits a Godot scene (`.tscn`). To change someone else's scene, open an issue or ask them. [.github/CODEOWNERS](.github/CODEOWNERS) requests a review from the owner automatically when their files change.
+Only the named owner edits a Godot scene (`.tscn`). To change someone else's scene, open an issue or ask them.
 
 | Owner | Scenes and files |
 | --- | --- |
-| Emre | `sidecar/` |
-| Gloria | `MainXR.tscn`, `CaptureRig.tscn`, `project.godot`, OpenXR action map, `scripts/xr/`, `scripts/network/` |
+| Sidecar | `sidecar/` |
+| XR | `MainXR.tscn`, `CaptureRig.tscn`, `project.godot`, OpenXR action map, `scripts/xr/`, `scripts/network/` |
 | Biswarup | `DemoWorld.tscn`, `shaders/`, `scripts/overlay/` |
-| Yernur | `ComparisonLens.tscn`, `LatencyHUD.tscn`, `MRMode.tscn`, `scripts/ui/` |
+| UI | `ComparisonLens.tscn`, `LatencyHUD.tscn`, `MRMode.tscn`, `scripts/ui/` |
 
 ## Issues
 

@@ -1,6 +1,6 @@
 # FeatUp pixel labels for model A (E2) — design
 
-Date: 25 Nov 2026 · Owner: Emre · Branch: `emre/E2-featup` (from `emre/E4-model-b-comparison`)
+Date: 25 Nov 2026 · Owner: sidecar · Branch: `E2-featup` (from `E4-model-b-comparison`)
 
 ## Why
 
@@ -33,11 +33,11 @@ Model A's label maps are 16 × 16 patch labels stretched to 224 × 224 (`upsampl
 - `featup.upsamplers` and `featup.layers` import only torch and the compiled `adaptive_conv_cuda_impl` / `adaptive_conv_cpp_impl`. FeatUp's other requirements (kornia, lightning, timm 0.4.12) are not needed.
 - FeatUp at `6b5a6c0e91f75e69194807128dcbc39c3084a30d` builds on jessica with CUDA 13.4 + torch 2.15.0+cu134; backbone + JBU ≈ 20 ms per probe. It cannot be installed on the Mac (setup.py always builds the CUDA extension).
 
-## Decisions (Emre, 25 Nov), checked against the paper and the plan
+## Decisions (the sidecar owner, 25 Nov), checked against the paper and the plan
 
-Rule from Emre: where an answer contradicts the paper (Xie and Lin, SIGGRAPH Posters '26) or the implementation plan v2, the paper or plan wins.
+Rule from the sidecar owner: where an answer contradicts the paper (Xie and Lin, SIGGRAPH Posters '26) or the implementation plan v2, the paper or plan wins.
 
-| Question | Emre's answer | Paper / plan | Final |
+| Question | Sidecar's answer | Paper / plan | Final |
 | --- | --- | --- | --- |
 | FeatUp missing | Explicit flag | Plan p.8: a documented FeatUp blocker may permit temporary coarse maps; A4: record the execution path | Explicit flag `--upsampler featup\|nearest`, default `featup`. If FeatUp cannot load, the server refuses to start and says to pass `--upsampler nearest`. |
 | Group attention | Mean over pixel labels | Paper §2: "last-layer CLS-to-patch attention averaged per group"; FeatUp "upsamples the grouping". Plan p.6: `attention[8]` = "group mean last-layer CLS-to-patch attention" | **Changed:** group mean over the group's **patches** (patch labels from K-means), as in E1. |
@@ -83,7 +83,7 @@ Nearest mode: steps 1–5, then `upsample_nearest(patch_labels)` (the E1 path, e
 - Exact tolerances for the equivalence test.
 - Log wording; README section placement (setup on jessica, flag, A4 record).
 
-## Calls I made (Emre to check)
+## Calls I made (the sidecar owner to check)
 
 - K-means runs on the ChannelNorm'd features in both modes (see the decisions table).
 - Nearest centroid by Euclidean distance (the K-means objective) on L2-normalized vectors.

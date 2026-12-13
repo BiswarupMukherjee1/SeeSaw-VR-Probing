@@ -1,6 +1,6 @@
 extends Node3D
-## Runnable preview of the whole client loop with the Y1 HUD and the Y2 lens (owner: Yernur). Not the
-## release assembly (that is MainXR, Gloria's G3): like Biswarup's DemoWorldViewer it puts DemoWorld in
+## Runnable preview of the whole client loop with the Y1 HUD and the Y2 lens (owner: UI). Not the
+## release assembly (that is MainXR, the XR owner's G3): like Biswarup's DemoWorldViewer it puts DemoWorld in
 ## MainXR's WorldSlot, but every capture goes through the real ProbeClient to a running sidecar, and the
 ## response is painted on the room.
 ##

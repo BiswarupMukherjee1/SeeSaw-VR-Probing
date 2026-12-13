@@ -85,5 +85,5 @@
 ### Task 4: Review and report
 
 - [ ] Gemini whole-branch review (agy, read-only), re-grade, one fix pass with tests.
-- [ ] Commit plan + spec. Push and PR only on Emre's OK (the branch is stacked on E1, so the PR waits for #5).
-- [ ] Report the comparison results to Emre (grids + table), clearly labeled as Mac numbers.
+- [ ] Commit plan + spec. Push and PR only on the sidecar owner's OK (the branch is stacked on E1, so the PR waits for #5).
+- [ ] Report the comparison results to the sidecar owner (grids + table), clearly labeled as Mac numbers.

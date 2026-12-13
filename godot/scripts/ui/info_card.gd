@@ -1,6 +1,6 @@
 class_name SeeSawInfoCard
 extends Node3D
-## The info card of both modes (owner: Yernur): what is happening, the current settings, one hint, the lens
+## The info card of both modes (owner: UI): what is happening, the current settings, one hint, the lens
 ## models, the attention per group, and the backend, on a dark rounded card below the line of sight. It drifts
 ## after the head (lazy follow) instead of being fixed to it, which is easier on the eyes. With details on, the
 ## latency HUD (stage times) sits above it.

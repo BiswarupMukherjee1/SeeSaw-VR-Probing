@@ -1,11 +1,11 @@
 # Model B comparison: candidate encoders and comparison script
 
-Date: 25 Nov 2026 · Owner: Emre · Issue: #6 (E4), first part
-Branch: `emre/E4-model-b-comparison` (from `emre/E1-sidecar-baseline`; PR into `develop` after #5 merges)
+Date: 25 Nov 2026 · Owner: sidecar · Issue: #6 (E4), first part
+Branch: `E4-model-b-comparison` (from `E1-sidecar-baseline`; PR into `develop` after #5 merges)
 
 ## Intent
 
-On 30 Nov Emre shows the team how the three shortlisted model B candidates group and attend to the same captures as model A (DINOv2 ViT-S/14). On 1 Dec the team picks one. The comparison must make "visible, explainable disagreement" and "usable attention channel" easy to judge, and record time and memory per model. The winner's encoder then becomes the real model B for paired inference (rest of E4).
+On 30 Nov the sidecar owner shows the team how the three shortlisted model B candidates group and attend to the same captures as model A (DINOv2 ViT-S/14). On 1 Dec the team picks one. The comparison must make "visible, explainable disagreement" and "usable attention channel" easy to judge, and record time and memory per model. The winner's encoder then becomes the real model B for paired inference (rest of E4).
 
 ## Goals
 
@@ -25,7 +25,7 @@ On 30 Nov Emre shows the team how the three shortlisted model B candidates group
 - A candidate whose features differ from what its FeatUp upsampler was trained on. Each encoder reproduces the feature path FeatUp uses.
 - Timing numbers that look like lab PC results. Every report states the machine and device.
 
-## Decisions taken with Emre
+## Decisions taken with the sidecar owner
 
 | Topic | Decision |
 | --- | --- |

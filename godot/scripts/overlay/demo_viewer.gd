@@ -1,5 +1,5 @@
 extends Node3D
-## Desktop viewer for the B1/B2 work (owner: Biswarup). Runs Gloria's MainXR with DemoWorld in its
+## Desktop viewer for the B1/B2 work (owner: Biswarup). Runs the XR owner's MainXR with DemoWorld in its
 ## WorldSlot and answers every capture from the contract fixtures, so the overlay, aimed-group
 ## highlight and comparison lens can be tried without a headset, a GPU sidecar or a network.
 ##
@@ -8,7 +8,7 @@ extends Node3D
 ## is MainXR with --g2-real once the assembly (G3) wires DemoWorld in.
 ##
 ## In a headset (godot --path godot res://scenes/DemoWorldViewer.tscn --xr-mode on): the right trigger
-## captures (Gloria's MainXR), the LEFT controller holds the lens disc, the left trigger toggles it.
+## captures (the XR owner's MainXR), the LEFT controller holds the lens disc, the left trigger toggles it.
 ## The VR path is NOT yet verified on hardware.
 ##
 ## Desktop controls: WASD move, hold right mouse to look, left click or Space = capture (paints the overlay),

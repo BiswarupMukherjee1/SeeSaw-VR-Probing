@@ -14,13 +14,13 @@ payloads, capture-depth conventions or lab acceptance statuses were changed.
   A/B alignment now uses exact maximum-overlap assignment (256 subset states) rather
   than greedy matching; ties are deterministic. Agreement describes raw grouping
   overlap, not semantic/model accuracy. Smoothing is cosmetic and can remove thin regions.
-- **Yernur — UI, Gloria — lifecycle review:** reserve camera readback before awaiting
+- **UI, lifecycle review:** reserve camera readback before awaiting
   the frame, so another trigger or lens fill cannot claim the client. Busy presses
   retain the existing ignored-trigger logging; no queue or concurrent request added.
   Reset clears cached/queued captures, fill flags, group statistics and pending
   client work. Readbacks captured before reset are rejected. Failed health checks
   invalidate previously cached success across modes.
-- **Emre — sidecar:** bound history to 128 least-recently-used sessions, retaining
+- **Sidecar:** bound history to 128 least-recently-used sessions, retaining
   the existing ten probes per model/session. Successful history reads refresh recency;
   eviction removes every model of the session. An evicted reference uses the existing
   unknown-history behavior. Lab summary input/output uses explicit UTF-8, fixing a

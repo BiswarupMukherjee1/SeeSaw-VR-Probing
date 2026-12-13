@@ -2,7 +2,7 @@
 
 The user adopted `docs/plan/SeeSaw_Implementation_Plan_v2.pdf` (25 Nov 2026) as the binding ownership and milestone plan on 26 Nov. Its SHA-256 is `a3df17c2eda2417445a681cbaa35c50962bb753713a84f06f6b29f3de4bf15d3`; it exactly matches the uploaded PDF. Earlier plan versions and demo branches are not the baseline.
 
-Gloria owns MainXR, CaptureRig, project settings, OpenXR actions and XR/network scripts. Never edit Biswarup's DemoWorld or Yernur's ComparisonLens, LatencyHUD or MRMode scenes; coordinate via written interfaces. B1 owns rendering/capture depth; G1 defines the camera and stores the returned depth. See CONTRIBUTING and CODEOWNERS for the complete map.
+The XR owner owns MainXR, CaptureRig, project settings, OpenXR actions and XR/network scripts. Never edit Biswarup's DemoWorld or the UI owner's ComparisonLens, LatencyHUD or MRMode scenes; coordinate via written interfaces. B1 owns rendering/capture depth; G1 defines the camera and stores the returned depth. See CONTRIBUTING for the complete map.
 
 Work on owner/task branches from main and PR back into main. Required policy: green `CI passed`, one current teammate approval, resolved review conversations; fresh changes need fresh approval. Do not push to protected branches or merge stacked work without checking prerequisites. Squash task PRs into main; releases are tags on main.
 

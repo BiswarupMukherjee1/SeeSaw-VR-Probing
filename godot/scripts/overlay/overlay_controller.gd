@@ -3,14 +3,14 @@ extends Node
 ## B1 overlay controller (owner: Biswarup). Owns the overlay ShaderMaterial and everything the
 ## other subsystems may do to it. See docs/overlay.md for the wiring.
 ##
-##   apply_response(response, context) -> String   Gloria: apply a validated /probe response.
+##   apply_response(response, context) -> String   XR: apply a validated /probe response.
 ##                                                  "" = applied (acknowledge applied=true),
 ##                                                  otherwise the reason it was refused.
-##   set_aim_hit(hit)                               Gloria: MainXR.aim_updated, every frame.
+##   set_aim_hit(hit)                               XR: MainXR.aim_updated, every frame.
 ##   register_surfaces(root)                        Which meshes get painted and depth-mirrored.
-##   set_lens(center, normal, radius, enabled)      Yernur: the world-space comparison lens.
+##   set_lens(center, normal, radius, enabled)      UI: the world-space comparison lens.
 ##   set_model_ids(a, b)                            Which model fills slot A (outside) and B (inside the lens).
-##   set_disagreement(enabled)                      Yernur: optional lens mode, B only where it disagrees with A.
+##   set_disagreement(enabled)                      UI: optional lens mode, B only where it disagrees with A.
 ##   alignment()                                    How B's groups line up with A's (for the lens label).
 ##   reset()                                        Scene change / session reset: clear the overlay.
 ##

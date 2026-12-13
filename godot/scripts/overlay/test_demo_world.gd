@@ -1,5 +1,5 @@
 extends SceneTree
-## B1 integration test: the real MainXR + CaptureRig (Gloria) with DemoWorld (Biswarup) in WorldSlot.
+## B1 integration test: the real MainXR + CaptureRig (the XR owner) with DemoWorld (Biswarup) in WorldSlot.
 ## A real capture with real depth -> the asymmetric contract fixture -> overlay -> checks.
 ## Needs a rendering driver (not --headless). Exits nonzero on failure.
 ##   godot --path godot --script res://scripts/overlay/test_demo_world.gd
